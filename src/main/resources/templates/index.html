@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>JavaScript Test</title>
+</head>
+<body>
+    <h1>Testing the script.js Link</h1>
+    <p>
+        If you see a popup alert box that says "SUCCESS! The script.js file is working!",
+        then the problem is in the old code.
+    </p>
+    <p>
+        If you DO NOT see an alert box, please open the F12 Developer Console and
+        tell me the exact red error message you see.
+    </p>
+
+    <!-- This is the link to the JavaScript file -->
+    <script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

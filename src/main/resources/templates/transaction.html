@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Transaction</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">💰 <span>Crypto Wallet</span></div>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/transaction}" class="active">Make Transaction</a>
+        </div>
+        <a th:href="@{/login}" class="wallet-btn">Logout</a>
+    </div>
+  </div>
+  <div class="transaction-container">
+    <h1>💸 Make a Transaction</h1>
+    <div class="balance-box" th:text="'Current Balance: ₹' + ${#numbers.formatDecimal(balance, 1, 'COMMA', 2, 'POINT')}"></div>
+    <form id="manualTransactionForm" th:action="@{/transaction/add}" method="post">
+      <table>
+        <tr>
+          <td><label for="coinName">Coin Name:</label></td>
+          <td><input type="text" id="coinName" name="coinName" placeholder="Bitcoin, Ethereum, etc." required /></td>
+        </tr>
+        <tr>
+          <td><label for="txName">Full Name:</label></td>
+          <td><input type="text" id="txName" name="txName" placeholder="Enter your name" required /></td>
+        </tr>
+        <tr>
+          <td><label for="txAddress">Address:</label></td>
+          <td><input type="text" id="txAddress" name="txAddress" placeholder="Enter your wallet address" required /></td>
+        </tr>
+        <tr>
+          <td><label for="txAmount">Amount (₹):</label></td>
+          <td><input type="number" id="txAmount" name="txAmount" placeholder="Enter amount" required /></td>
+        </tr>
+      </table>
+      <button type="submit">Submit Transaction</button>
+    </form>
+    <div class="history">
+      <h3>🧾 Transaction History</h3>
+      <table id="transactionTable">
+        <thead>
+          <tr>
+            <th>Coin</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Amount (₹)</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="tx : ${transactions}">
+            <td th:text="${tx.coinName}"></td>
+            <td th:text="${tx.fullName}"></td>
+            <td th:text="${tx.address}"></td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(tx.amount, 1, 'COMMA', 2, 'POINT')}"></td>
+            <td th:text="${#dates.format(tx.transactionDate, 'dd-MMM-yyyy HH:mm')}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+    
+  <!-- Notification Popup -->
+  <div class="popup" id="popup" th:if="${successMessage != null or errorMessage != null}">
+    <div class="popup-content" th:classappend="${errorMessage != null} ? 'error' : ''">
+      <h2 th:text="${successMessage != null ? successMessage : errorMessage}"></h2>
+    </div>
+  </div>
+    
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

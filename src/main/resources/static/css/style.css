@@ -1,0 +1,421 @@
+/* 🌌 Global Styles */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  height: 100vh;
+  margin: 0;
+  color: white;
+}
+
+/* 🧭 Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: linear-gradient(135deg, #0b1820, #1f3640);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  gap: 6px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00c6ff;
+}
+
+.nav-links a.active {
+  color: #00c6ff;
+  font-weight: 600;
+}
+
+.wallet-btn {
+  background: #00c6ff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 500;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.wallet-btn:hover {
+  background: #009fe3;
+  transform: translateY(-2px);
+}
+
+/* 💼 Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 120px;
+  padding: 40px;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.hero-img img {
+  width: 280px;
+  border-radius: 20px;
+}
+
+/* 📊 Market Section */
+.market {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.market h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #00c6ff;
+}
+
+/* 📈 Crypto Market Layout */
+.crypto-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.crypto-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  width: 220px;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.crypto-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.crypto-card h3 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.crypto-card p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.trade-btn {
+  margin-top: 10px;
+  background: #0072ff;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.trade-btn:hover {
+  background: #00c6ff;
+}
+
+/* 💸 Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1c1f26;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  width: 350px;
+  color: white;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 12px;
+  background: #0072ff;
+  border: none;
+  color: white;
+  font-size: 17px;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-content button:hover {
+  background: #00c6ff;
+}
+
+#closeModal {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 💸 Transaction Page */
+.transaction-container {
+  background: #161b22;
+  padding: 30px 40px;
+  border-radius: 12px;
+  width: 600px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  margin: 120px auto;
+}
+
+.balance-box {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #00ff95;
+}
+
+.transaction-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.transaction-container td {
+  padding: 10px;
+}
+
+.transaction-container input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  outline: none;
+}
+
+.transaction-container button {
+  background: #00c6ff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.transaction-container button:hover {
+  background: #009fe3;
+}
+
+/* ✅ Popup for success/error */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: #161b22;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  width: 400px;
+}
+
+.popup-content h2 {
+  color: #00d084;
+}
+
+.popup-content.error h2 {
+  color: #ff4d4d;
+}
+
+/* 📜 Transaction History */
+.history {
+  margin-top: 30px;
+}
+
+.history th, .history td {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+  text-align: left;
+}
+
+.history th {
+  color: #00d084;
+}
+
+/* ================================ */
+/* 💫 LOGIN PAGE STYLING (Fixed) */
+/* ================================ */
+
+.login-container {
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 45px 40px;
+  border-radius: 18px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0px 0px 30px #00ffd5;
+  animation: loginFadeIn 1s ease;
+  margin: 130px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes loginFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.login-container h1 {
+  margin-bottom: 15px;
+  color: #00ffd5;
+  text-shadow: 0 0 8px #00ffd5;
+  font-size: 1.8rem;
+  line-height: 1.3;
+}
+
+.login-container p {
+  margin-bottom: 25px;
+  font-size: 14px;
+  color: #bbb;
+}
+
+.form-group {
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 15px;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 15px;
+  outline: none;
+  background: #111;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.login-container input:focus {
+  box-shadow: 0 0 10px #00ffd5;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background-color: #00ffd5;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+  margin-top: 15px; /* ✅ pushes button slightly below password */
+}
+
+.login-container button:hover {
+  background-color: #00ccaa;
+  box-shadow: 0 0 15px #00ffd5;
+  transform: translateY(-2px);
+}
+
+.login-container a {
+  color: #00ffd5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.login-container a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Fix */
+@media (max-width: 450px) {
+  .login-container {
+    width: 90%;
+    padding: 35px 25px;
+  }
+}

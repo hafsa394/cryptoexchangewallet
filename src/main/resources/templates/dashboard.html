@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">💰 <span>Crypto Wallet</span></div>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a th:href="@{/dashboard}" class="active">Dashboard</a>
+            <a th:href="@{/transaction}">Make Transaction</a>
+        </div>
+        <a th:href="@{/login}" class="wallet-btn">Logout</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1 th:text="'Welcome back, ' + ${username} + ' 👋'"></h1>
+      <p>Your digital assets are safe and secure with us.</p>
+      <h3>💳 Wallet Balance: <span id="balance" th:text="'₹' + ${#numbers.formatDecimal(balance, 1, 'COMMA', 2, 'POINT')}"></span></h3>
+    </div>
+    <div class="hero-img">
+      <img src="https://cdn-icons-png.flaticon.com/512/10419/10419948.png" alt="Wallet Icon">
+    </div>
+  </section>
+
+  <!-- Market Section -->
+  <section class="market">
+    <h2>Crypto Market Live</h2>
+    <div class="crypto-container" id="cryptoContainer"></div>
+  </section>
+
+  <!-- Transaction History -->
+  <section class="history">
+    <h2>📜 Transaction History</h2>
+    <table id="transactionTable">
+      <thead>
+        <tr>
+          <th>Coin</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>Amount (₹)</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="tx : ${transactions}">
+          <td th:text="${tx.coinName}"></td>
+          <td th:text="${tx.fullName}"></td>
+          <td th:text="${tx.address}"></td>
+          <td th:text="'₹' + ${#numbers.formatDecimal(tx.amount, 1, 'COMMA', 2, 'POINT')}"></td>
+          <td th:text="${#dates.format(tx.transactionDate, 'dd-MMM-yyyy HH:mm')}"></td>
+          <td>
+            <form th:action="@{/transaction/delete}" method="post" style="display:inline;">
+              <input type="hidden" name="id" th:value="${tx.id}" />
+              <button type="submit" class="wallet-btn" style="background-color: #ff4d4d;">Delete</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Trade Popup Modal from your reference code -->
+  <div id="tradeModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" onclick="closeModal()">&times;</span>
+      <h2>💱 Trade Crypto</h2>
+      <p><strong>Coin:</strong> <span id="selectedCoin"></span></p>
+      <p><strong>Current Balance:</strong> <span id="modalBalance"></span></p>
+      <!-- This form now submits to your Spring backend -->
+      <form th:action="@{/transaction/trade}" method="post">
+          <input type="hidden" id="tradeCoinName" name="coinName" />
+          <input type="text" name="txName" placeholder="Enter your name" required />
+          <input type="text" name="txAddress" placeholder="Enter wallet address" required />
+          <input type="number" name="txAmount" placeholder="Enter amount (₹)" required step="any" />
+          <button type="submit">Confirm Transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Popup -->
+  <div class="popup" id="popup" th:if="${successMessage != null or errorMessage != null}">
+    <div class="popup-content" th:classappend="${errorMessage != null} ? 'error' : ''">
+      <h2 th:text="${successMessage != null ? successMessage : errorMessage}"></h2>
+    </div>
+  </div>
+
+  <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
