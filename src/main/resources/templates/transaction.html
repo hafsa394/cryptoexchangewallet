@@ -66,10 +66,10 @@
     </div>
   </div>
     
-  <!-- Notification Popup -->
+  <!-- Success/Error Popup -->
   <div class="popup" id="popup" th:if="${successMessage != null or errorMessage != null}">
-    <div class="popup-content" th:classappend="${errorMessage != null} ? 'error' : ''">
-      <h2 th:text="${successMessage != null ? successMessage : errorMessage}"></h2>
+    <div class="popup-content" th:classappend="${errorMessage} ? 'error' : ''">
+      <h2 th:text="${successMessage} ? ${successMessage} : ${errorMessage}"></h2>
     </div>
   </div>
     

@@ -69,28 +69,27 @@
     </table>
   </section>
 
-  <!-- Trade Popup Modal from your reference code -->
+  <!-- Trade Popup Modal -->
   <div id="tradeModal" class="modal">
     <div class="modal-content">
       <span id="closeModal" onclick="closeModal()">&times;</span>
       <h2>💱 Trade Crypto</h2>
       <p><strong>Coin:</strong> <span id="selectedCoin"></span></p>
       <p><strong>Current Balance:</strong> <span id="modalBalance"></span></p>
-      <!-- This form now submits to your Spring backend -->
       <form th:action="@{/transaction/trade}" method="post">
           <input type="hidden" id="tradeCoinName" name="coinName" />
-          <input type="text" name="txName" placeholder="Enter your name" required />
-          <input type="text" name="txAddress" placeholder="Enter wallet address" required />
-          <input type="number" name="txAmount" placeholder="Enter amount (₹)" required step="any" />
-          <button type="submit">Confirm Transaction</button>
+          <input type="text" id="tradeName" name="txName" placeholder="Enter your name" required />
+          <input type="text" id="tradeAddress" name="txAddress" placeholder="Enter wallet address" required />
+          <input type="number" id="tradeAmount" name="txAmount" placeholder="Enter amount (₹)" required />
+          <button type="submit" id="confirmTrade">Confirm Transaction</button>
       </form>
     </div>
   </div>
 
-  <!-- Notification Popup -->
-  <div class="popup" id="popup" th:if="${successMessage != null or errorMessage != null}">
-    <div class="popup-content" th:classappend="${errorMessage != null} ? 'error' : ''">
-      <h2 th:text="${successMessage != null ? successMessage : errorMessage}"></h2>
+  <!-- Success/Error Popup -->
+  <div class="popup" id="popup" th:if="${successMessage != null or errorMessage != null}"></div>
+    <div class="popup-content" th:classappend="${errorMessage} ? 'error' : ''">
+      <h2 th:text="${successMessage} ? ${successMessage} : ${errorMessage}"></h2>
     </div>
   </div>
 
